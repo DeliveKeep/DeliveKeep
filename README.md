@@ -1,48 +1,90 @@
-# API DeliveKeep.
+# Delive Keep - Frontend
 
-## Estrutura da api:
-* Routes: definição de rotas (nome, método http e função)
-* Controllers: funções das rotas (recebe requisição e chama outros pacotes para enviar resposta)
-* Repositories: funções de interação com banco de dados
-* Models: classes para validar dados
-* Middlewares: funções a serem executadas entre a requisição e chamar funções das rotas de fato
-* Auth: funções que envolvem autorização/jwt
-* Config: pacote de inicialização de variáveis de ambiente (.env)
-* Database: abertura da conexão com banco de dados
-* Response: formatação de respostas a serem devolvidas
-* Secutiry: funções de segurança/hash
-* Utils: funções de utilidades diversas que não se encaixam em nenhum do pacotes
+Interface do usuário para o serviço **Delive Keep**, construída com **React** e **Vite**.
 
-## Siga os passos abaixo para clonar e executar o projeto localmente:
-* 1. Clone o repositório
-```
-git clone https://github.com/RafaellaMasutti/API_DeliveKeep
-cd API_DeliveKeep
-```
-* 2. Crie um banco de dados postgresql da maneira que preferir e rode o script dbinit.sql nele
+![Insira um screenshot ou GIF da aplicação aqui]
 
-* 3. Crie um .env na raiz do projeto contendo
+---
+
+## Sobre o Projeto
+Este é o repositório do **front-end da Delive Keep**, uma aplicação pensada para simplificar a retirada de encomendas.  
+A plataforma permite que usuários se cadastrem, acompanhem seus pedidos e gerenciem sua conta de forma centralizada.
+
+Atualmente, o projeto conta com:
+- Landing page para apresentação do serviço.
+- Fluxo de autenticação com páginas de **Login** e **Registro**.
+- **Dashboard do usuário** para gerenciamento de conta e visualização de pedidos.
+- **Validação de formulários** no lado do cliente para uma melhor experiência de usuário.
+
+---
+
+## Tecnologias Utilizadas
+- **React**
+- **Vite**
+- **React Router DOM** → roteamento
+- **React Bootstrap** → componentes de UI
+- **Axios** → requisições HTTP
+- **SASS** → estilização avançada
+
+---
+
+## Como Começar
+
+Para rodar este projeto localmente, você vai precisar do **Node.js (versão 18 ou superior)** e do **npm** instalados.
+
+**Importante:** É essencial que o **backend da aplicação** esteja rodando localmente.  
+A API deve estar disponível em **http://localhost:5000**, conforme a especificação.
+
+### Passos para Instalação
+
+Clone o repositório:
+```bash
+git clone https://github.com/DeliveKeep/DeliveKeep-Front.git
 ```
-DB_USER=usuario_do_banco
-DB_PASSWORD=senha_do_banco
-DB_NAME=nome_do_banco
-DB_PORT=porta_do_banco
-DB_HOST=servidor_do_banco
-API_PORT=porta_da_api
-SECRET_KEY=chave_secreta
+
+Navegue até a pasta do projeto:
+```bash
+cd delivekeep-front
 ```
-* 4. Instale as dependências
+
+Instale as dependências:
+```bash
+npm install
 ```
-cd api
-go mod download
-go mod verify
+
+Inicie o servidor de desenvolvimento:
+```bash
+npm run dev
 ```
-* 5. Compile o código
+
+O app estará disponível em **http://localhost:5173** (ou outra porta indicada pelo Vite no seu terminal).
+
+---
+
+## Scripts Disponíveis
+
+No `package.json`, você encontrará os seguintes scripts:
+
+- `npm run dev` → Inicia o servidor de desenvolvimento com **Hot-Reload**.
+- `npm run build` → Gera a **build de produção** na pasta `dist`.
+- `npm run preview` → Serve a pasta `dist` para testar a build de produção localmente.
+- `npm run lint` → Executa o **ESLint** para analisar o código em busca de erros.
+
+---
+
+## Estrutura de Pastas
+
+A estrutura de arquivos foi pensada para ser **escalável e organizada**:
+
 ```
-go build -o nome_executavel .
+/src
+├── /assets         # Imagens, ícones e fontes
+├── /components     # Componentes reutilizáveis (botões, cards, layouts)
+├── /contexts       # Gerenciamento de estado global (ex: AuthContext)
+├── /pages          # Componentes que representam as páginas da aplicação
+├── /services       # Lógica de comunicação com a API (ex: instância do Axios)
+├── App.jsx         # Configuração principal de rotas
+└── main.jsx        # Ponto de entrada da aplicação
 ```
-* 6. Rode
-```
-./nome_executavel
-nome_executavel.exe # Windows
-```
+
+---

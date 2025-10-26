@@ -1,6 +1,0 @@
-name: id
-in: path
-required: true
-description: id do usuário
-schema:
-  type: integer
